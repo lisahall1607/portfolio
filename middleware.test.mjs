@@ -265,12 +265,20 @@ test('homepage links to the Popeyes hub and the other case studies', () => {
   const hub = readFileSync(new URL('./popeyes/index.html', import.meta.url), 'utf8');
   assert.match(home, /href="\/popeyes\/"/);
   assert.doesNotMatch(home, /href="\/case-popeyes/);
-  assert.match(home, /B2B Digital Experience · 2 projects/);
+  assert.match(home, /B2B Digital Experience · 3 projects/);
   for (const slug of CASE_SLUGS) {
     assert.match(home, new RegExp(`href="/case-${slug}/"`));
   }
   assert.match(hub, /href="\/popeyes\/app-audit\/"/);
   assert.match(hub, /href="\/popeyes\/turkeys\/"/);
+  assert.match(hub, /href="\/popeyes\/item-unavailable\/"/);
+  assert.match(hub, /3 projects/);
+  const item = readFileSync(new URL('./popeyes/item-unavailable/index.html', import.meta.url), 'utf8');
+  assert.match(item, /Prototype \+ unmoderated usability &amp; preference testing \(UserTesting\)\./);
+  assert.doesNotMatch(item, /figma\.com|usertesting\.com\/|\/P[0-9]|participant P/i);
+  assert.equal(isProtectedPath('/popeyes/item-unavailable/'), true);
+  assert.equal(isProtectedPath('/images/popeyes/item-unavailable/variant-a.webp'), true);
+  assert.equal(isProtectedPath('/images/covers/popeyes-item-unavailable.webp'), false);
   assert.match(hub, /Senior Product Designer on Popeyes' B2B Digital Experience through INSPYR Solutions, Jun 2026 – Present\./);
   assert.match(hub, /href="\/#work"/);
 });

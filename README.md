@@ -64,7 +64,7 @@ Anything under `/popeyes/<slug>/` is password-protected on its own. The
 hub at `/popeyes/` stays public. You do not edit `middleware.js`.
 
 1. Add `popeyes/<slug>/index.html`. Copy an existing Popeyes project. Keep a link back to `/popeyes/` and a link to `/#work` for all work.
-2. Add a card to the list in `popeyes/index.html`. Point it at `/popeyes/<slug>/`. Use a cover from `images/covers/` — those stay public. Update the "2 projects" counts on the hub and the homepage card when the number changes.
+2. Add a card to the list in `popeyes/index.html`. Point it at `/popeyes/<slug>/`. Use a cover from `images/covers/` — those stay public. Update the project counts on the hub and the homepage card when the number changes.
 3. Put the case images in `images/popeyes/<slug>/`. Every file under `images/popeyes/` is protected. Do not put case images in `images/covers/`.
 
 ## Notes
