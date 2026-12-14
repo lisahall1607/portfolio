@@ -13,6 +13,7 @@ export const CASE_SLUGS = Object.freeze([
   'lamer',
   'mac',
   'popeyes',
+  'popeyes-turkeys',
   'rivet',
 ]);
 
@@ -30,6 +31,11 @@ export const PROTECTED_IMAGES = Object.freeze([
   '/images/case-popeyes/rec-pickup.png',
   '/images/case-popeyes/rec-rewards.png',
   '/images/case-popeyes/rec-signup.png',
+  '/images/case-popeyes-turkeys/gobble.png',
+  '/images/case-popeyes-turkeys/hero.png',
+  '/images/case-popeyes-turkeys/mobile.png',
+  '/images/case-popeyes-turkeys/reviews.png',
+  '/images/case-popeyes-turkeys/thawing.png',
 ]);
 
 const PROTECTED_IMAGE_SET = new Set(PROTECTED_IMAGES);
@@ -56,6 +62,8 @@ export const config = {
     '/case-rivet/:path*',
     '/case-popeyes',
     '/case-popeyes/:path*',
+    '/case-popeyes-turkeys',
+    '/case-popeyes-turkeys/:path*',
     '/images/covers/rivet-cover.png',
     '/images/case-rivet/rivet-button.png',
     '/images/case-rivet/rivet-foundations.png',
@@ -69,6 +77,11 @@ export const config = {
     '/images/case-popeyes/rec-pickup.png',
     '/images/case-popeyes/rec-rewards.png',
     '/images/case-popeyes/rec-signup.png',
+    '/images/case-popeyes-turkeys/gobble.png',
+    '/images/case-popeyes-turkeys/hero.png',
+    '/images/case-popeyes-turkeys/mobile.png',
+    '/images/case-popeyes-turkeys/reviews.png',
+    '/images/case-popeyes-turkeys/thawing.png',
   ],
 };
 
