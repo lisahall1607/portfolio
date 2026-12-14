@@ -12,6 +12,7 @@ export const CASE_SLUGS = Object.freeze([
   'jomalone',
   'lamer',
   'mac',
+  'popeyes',
   'rivet',
 ]);
 
@@ -23,6 +24,12 @@ export const PROTECTED_IMAGES = Object.freeze([
   '/images/case-rivet/rivet-logo-dark.png',
   '/images/case-rivet/rivet-logo-light.png',
   '/images/case-rivet/rivet-modal.png',
+  '/images/case-popeyes/rec-color.png',
+  '/images/case-popeyes/rec-delivery.png',
+  '/images/case-popeyes/rec-item.png',
+  '/images/case-popeyes/rec-pickup.png',
+  '/images/case-popeyes/rec-rewards.png',
+  '/images/case-popeyes/rec-signup.png',
 ]);
 
 const PROTECTED_IMAGE_SET = new Set(PROTECTED_IMAGES);
@@ -47,6 +54,8 @@ export const config = {
     '/case-mac/:path*',
     '/case-rivet',
     '/case-rivet/:path*',
+    '/case-popeyes',
+    '/case-popeyes/:path*',
     '/images/covers/rivet-cover.png',
     '/images/case-rivet/rivet-button.png',
     '/images/case-rivet/rivet-foundations.png',
@@ -54,6 +63,12 @@ export const config = {
     '/images/case-rivet/rivet-logo-dark.png',
     '/images/case-rivet/rivet-logo-light.png',
     '/images/case-rivet/rivet-modal.png',
+    '/images/case-popeyes/rec-color.png',
+    '/images/case-popeyes/rec-delivery.png',
+    '/images/case-popeyes/rec-item.png',
+    '/images/case-popeyes/rec-pickup.png',
+    '/images/case-popeyes/rec-rewards.png',
+    '/images/case-popeyes/rec-signup.png',
   ],
 };
 

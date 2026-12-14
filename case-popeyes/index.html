@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popeyes App: Visual Flow Audit | Heloisa Romao</title>
+<meta name="description" content="An end-to-end visual flow audit of the Popeyes app, from guest sign-up to checkout, order tracking, and rewards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/case.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="nav-mark">Heloisa Romao<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#work" class="active">Work</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="case-header">
+  <div class="case-hero-banner">
+    <img src="/images/covers/popeyes-cover.png" alt="Popeyes App Visual Flow Audit title card with the Louisiana Kitchen mark." data-parallax="0.12">
+  </div>
+  <div class="wrap">
+    <a href="/#work" class="case-back">← All work</a>
+    <div class="case-title-row">
+      <div>
+        <p class="label">Audit · Mobile · 2026</p>
+        <h1>Popeyes App: Visual Flow Audit</h1>
+        <p class="lede">An end-to-end audit of the Popeyes mobile ordering app, from guest sign-up to checkout, order tracking, and rewards, producing a prioritized set of design recommendations and one data-backed ASAP proposal.</p>
+      </div>
+      <dl class="spec-sheet">
+        <div class="spec-row"><dt>Role</dt><dd>Senior Product Designer</dd></div>
+        <div class="spec-row"><dt>Company</dt><dd>Popeyes</dd></div>
+        <div class="spec-row"><dt>Scope</dt><dd>B2B Digital Experience</dd></div>
+        <div class="spec-row"><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<section class="case-section">
+  <div class="wrap case-section-inner reveal">
+    <p class="case-section-label">The brief</p>
+    <div class="case-section-body">
+      <h2>The whole order, not one screen</h2>
+      <p>The audit follows the Popeyes app from the moment someone arrives as a guest through sign-up, ordering, checkout, tracking, and rewards. The output is a prioritized set of design recommendations, plus one ASAP proposal backed by app analytics.</p>
+      <p>It covers both guest (unauthenticated) and logged-in flows: Continue with Apple or Google, Offers to Location, Pickup or Delivery, menu browsing, checkout, order tracking, and rewards.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap case-section-inner reveal">
+    <p class="case-section-label">Process</p>
+    <div class="case-section-body">
+      <h2>Flows, questions, and a competitor pass</h2>
+      <ul class="decision-list">
+        <li>
+          <h4>Screen by screen</h4>
+          <p>Flows were mapped from screen recordings and screenshots, guest path and logged-in path separately.</p>
+        </li>
+        <li>
+          <h4>Bugs and open questions, in words</h4>
+          <p>Issues were logged as they showed up, including an empty side-customization panel, a confusing wrap option, and inconsistent delivery minimums.</p>
+        </li>
+        <li>
+          <h4>Pickup and delivery, compared</h4>
+          <p>KFC, Chick-fil-A, and Raising Cane's were benchmarked for how they handle pickup and delivery. App analytics on pickup/delivery switching sat next to that, and current-versus-recommended mockups were drawn with the rationale and the research that supported them.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap case-section-inner reveal">
+    <p class="case-section-label">ASAP</p>
+    <div class="case-section-body">
+      <h2>A Pickup / Delivery toggle in the header</h2>
+      <p>The proposal is a fulfillment toggle in the header, so Pickup is an easy alternative at the moment Delivery is not worth it or is not available.</p>
+      <blockquote>The toggle helps by making Pickup an easy alternative at the moment a customer decides Delivery isn't worth it or isn't available. They can switch fulfillment, see the updated total and store, and keep compatible items in their cart.</blockquote>
+      <p>Analytics on switching:</p>
+      <div class="metrics-row">
+        <div class="metric-cell">
+          <div class="metric-num">87.2%</div>
+          <div class="metric-label">Of completed fulfillment switches went Delivery to Pickup</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">16.5%</div>
+          <div class="metric-label">Delivery-to-Pickup switch completion, versus 0.5% Pickup to Delivery</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">73.6%</div>
+          <div class="metric-label">Of delivery-cart users bounced back to browse</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">20.2%</div>
+          <div class="metric-label">Of users in the switch flow switched two or more times</div>
+        </div>
+      </div>
+      <p style="margin-top:22px;">The toggle's impact is still a hypothesis to measure. The proposed test goal is to recover 5% of drop-offs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap case-section-inner reveal">
+    <p class="case-section-label">Recommendations</p>
+    <div class="case-section-body">
+      <h2>Six changes, in priority order from the board</h2>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">01</span><p><strong>Item detail and cart loading / hierarchy.</strong> Give the selected sauce a distinct selected state, keep skeleton loading consistent, reposition Add Condiments and Return to Menu, and add a floating Checkout CTA. Baymard: 17% abandon because checkout feels too long or complicated, and 39–48% abandon when surprised by extra costs.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-item.png" alt="Recommendation card for item detail and cart loading: selected sauce state, skeleton loading, and a floating Checkout CTA.">
+        <figcaption>01 · Item detail and cart hierarchy</figcaption>
+      </figure>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">02</span><p><strong>Unify the color system.</strong> Use Dark Popeyes Orange for actions and Nola Teal for suggestions, instead of green, teal, and black trading places as the selected state. Cites the McKinsey Design Index.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-color.png" alt="Recommendation card to unify the color system: Dark Popeyes Orange for actions, Nola Teal for suggestions.">
+        <figcaption>02 · Color system</figcaption>
+      </figure>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">03</span><p><strong>Quiet the persistent sign-up CTA.</strong> An icon-only button, and no full-screen sign-up interstitial before browsing. In one session, people were asked to sign up 5+ times. Baymard: 19–26% abandon over account creation.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-signup.png" alt="Recommendation card to replace the repeated sign-up pill with a quiet icon-only button and skip full-screen sign-up before browsing.">
+        <figcaption>03 · Sign-up CTA</figcaption>
+      </figure>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">04</span><p><strong>Redesign the delivery status bar.</strong> Split it into a neutral address row plus a separate nudge for the order minimum.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-delivery.png" alt="Recommendation card to split the delivery status bar into a neutral address row and a separate order-minimum nudge.">
+        <figcaption>04 · Delivery status bar</figcaption>
+      </figure>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">05</span><p><strong>Pickup Location / map screen.</strong> High priority. Use the standard orange selection, and the same reusable Pickup / Delivery toggle.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-pickup.png" alt="Current and recommended Pickup Location screens: a green selected state versus standard orange selection and a Pickup / Delivery toggle.">
+        <figcaption>05 · Pickup location, high priority</figcaption>
+      </figure>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">06</span><p><strong>Rewards.</strong> Fix link wrapping, and the two-pass loading on the points and QR screen.</p></li>
+      </ul>
+      <figure class="case-figure">
+        <img src="/images/case-popeyes/rec-rewards.png" alt="Recommendation card for the Rewards points and QR screen: fix wrapped links and two-pass loading.">
+        <figcaption>06 · Rewards</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap case-section-inner reveal">
+    <p class="case-section-label">Overall</p>
+    <div class="case-section-body">
+      <h2>What the audit asks the app to do better</h2>
+      <ul class="challenge-list">
+        <li><span class="challenge-num">01</span><p>Make the primary action clearer.</p></li>
+        <li><span class="challenge-num">02</span><p>Simplify navigation.</p></li>
+        <li><span class="challenge-num">03</span><p>Improve menu scanning.</p></li>
+        <li><span class="challenge-num">04</span><p>Reduce promotional overload.</p></li>
+        <li><span class="challenge-num">05</span><p>Make location and fulfillment status more prominent.</p></li>
+        <li><span class="challenge-num">06</span><p>Strengthen feedback after actions.</p></li>
+        <li><span class="challenge-num">07</span><p>Clarify rewards mechanics.</p></li>
+        <li><span class="challenge-num">08</span><p>Improve signup timing.</p></li>
+        <li><span class="challenge-num">09</span><p>Make loading and transition states intentional.</p></li>
+        <li><span class="challenge-num">10</span><p>Improve accessibility and readability.</p></li>
+        <li><span class="challenge-num">11</span><p>Keep users oriented during long scrolling.</p></li>
+        <li><span class="challenge-num">12</span><p>Prioritize checkout visibility.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case-next">
+  <div class="wrap">
+    <div>
+      <p class="label case-next-label">Next case study</p>
+      <h2>AviPrep</h2>
+    </div>
+    <a href="/case-aviprep/" class="btn primary">View case study <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:none; margin-top:0; padding-top:0;">
+      <span>© 2026 Heloisa Romao</span>
+      <span>
+        <a href="mailto:contatoheloisaromao@gmail.com">contatoheloisaromao@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="http://www.linkedin.com/in/heloisa-romao" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/motion.js"></script>
+</body>
+</html>
