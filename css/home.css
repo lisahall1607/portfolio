@@ -1,3 +1,8 @@
+/* ---- Popeyes hub ---- */
+.hub-intro { padding-bottom: 8px; }
+.hub-intro h1 { margin: 16px 0 18px; }
+.hub-projects { padding-top: clamp(28px, 4vw, 48px); }
+
 /* ---- Hero ---- */
 .hero { padding: clamp(56px, 9vw, 110px) 0 clamp(48px, 7vw, 80px); }
 .hero-grid {

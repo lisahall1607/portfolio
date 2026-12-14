@@ -42,6 +42,13 @@
   margin-bottom: 32px;
 }
 .case-back:hover { color: var(--clay); }
+.case-back-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 32px;
+}
+.case-back-row .case-back { margin-bottom: 0; }
 
 .case-title-row {
   display: grid;

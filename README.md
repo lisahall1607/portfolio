@@ -16,9 +16,10 @@ drift on case study hero banners, and a nav that hides on scroll-down.
 
 ```
 index.html           Homepage — hero, work list with hover previews, footer
-about.html            About
-contact.html          Contact
-case-*.html           6 case studies, each with a full-bleed hero banner
+about/                About
+contact/              Contact
+case-*/               Case studies
+popeyes/              Public Popeyes hub. Project pages live underneath it.
 css/
   tokens.css          Colors, type, nav, buttons, footer, motion primitives
   home.css            Homepage hero + work list + hover preview + strip
@@ -53,7 +54,18 @@ Hosted on Vercel. Case study pages are gated by `middleware.js`. In the
 Vercel project, add an environment variable named `SITE_PASSWORD` for
 Production and Preview (and Development, if you use `vercel dev`), then
 redeploy. If that variable is missing, case studies stay locked. The
-homepage, About, Contact, and shared CSS, JS, and public images stay open.
+homepage, About, Contact, the Popeyes hub, and shared CSS, JS, and public
+images stay open. Old Popeyes URLs (`/case-popeyes/` and
+`/case-popeyes-turkeys/`) redirect to the project pages.
+
+## Adding a Popeyes project
+
+Anything under `/popeyes/<slug>/` is password-protected on its own. The
+hub at `/popeyes/` stays public. You do not edit `middleware.js`.
+
+1. Add `popeyes/<slug>/index.html`. Copy an existing Popeyes project. Keep a link back to `/popeyes/` and a link to `/#work` for all work.
+2. Add a card to the list in `popeyes/index.html`. Point it at `/popeyes/<slug>/`. Use a cover from `images/covers/` — those stay public. Update the "2 projects" counts on the hub and the homepage card when the number changes.
+3. Put the case images in `images/popeyes/<slug>/`. Every file under `images/popeyes/` is protected. Do not put case images in `images/covers/`.
 
 ## Notes
 

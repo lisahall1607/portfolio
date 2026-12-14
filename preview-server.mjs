@@ -1,8 +1,12 @@
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import middleware from './middleware.js';
+import { resolveRedirect } from './redirects.mjs';
+
+const redirects = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')).redirects ?? [];
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT) || 8080;
@@ -12,7 +16,6 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
-  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
@@ -57,6 +60,15 @@ const server = createServer(async (req, res) => {
   try {
     const host = req.headers.host || `127.0.0.1:${port}`;
     const url = new URL(req.url || '/', `http://${host}`);
+    const redirect = resolveRedirect(url.pathname, redirects);
+    if (redirect) {
+      res.writeHead(redirect.status, {
+        Location: `${redirect.location}${url.search}`,
+        'Cache-Control': 'no-store',
+      });
+      res.end();
+      return;
+    }
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const body = Buffer.concat(chunks);

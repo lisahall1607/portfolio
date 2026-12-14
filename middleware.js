@@ -12,8 +12,6 @@ export const CASE_SLUGS = Object.freeze([
   'jomalone',
   'lamer',
   'mac',
-  'popeyes',
-  'popeyes-turkeys',
   'rivet',
 ]);
 
@@ -25,24 +23,6 @@ export const PROTECTED_IMAGES = Object.freeze([
   '/images/case-rivet/rivet-logo-dark.png',
   '/images/case-rivet/rivet-logo-light.png',
   '/images/case-rivet/rivet-modal.png',
-  '/images/case-popeyes/rec-color.png',
-  '/images/case-popeyes/rec-delivery.png',
-  '/images/case-popeyes/rec-item.png',
-  '/images/case-popeyes/rec-pickup.png',
-  '/images/case-popeyes/rec-rewards.png',
-  '/images/case-popeyes/rec-signup.png',
-  '/images/case-popeyes-turkeys/before.webp',
-  '/images/case-popeyes-turkeys/faq.webp',
-  '/images/case-popeyes-turkeys/footer.webp',
-  '/images/case-popeyes-turkeys/gobble.webp',
-  '/images/case-popeyes-turkeys/hero.webp',
-  '/images/case-popeyes-turkeys/map.webp',
-  '/images/case-popeyes-turkeys/phone-gobble.webp',
-  '/images/case-popeyes-turkeys/phone-reviews.webp',
-  '/images/case-popeyes-turkeys/phone-video.webp',
-  '/images/case-popeyes-turkeys/reviews.webp',
-  '/images/case-popeyes-turkeys/thawing.webp',
-  '/images/case-popeyes-turkeys/video.webp',
 ]);
 
 const PROTECTED_IMAGE_SET = new Set(PROTECTED_IMAGES);
@@ -67,10 +47,8 @@ export const config = {
     '/case-mac/:path*',
     '/case-rivet',
     '/case-rivet/:path*',
-    '/case-popeyes',
-    '/case-popeyes/:path*',
-    '/case-popeyes-turkeys',
-    '/case-popeyes-turkeys/:path*',
+    '/popeyes/:path*',
+    '/images/popeyes/:path*',
     '/images/covers/rivet-cover.png',
     '/images/case-rivet/rivet-button.png',
     '/images/case-rivet/rivet-foundations.png',
@@ -78,13 +56,6 @@ export const config = {
     '/images/case-rivet/rivet-logo-dark.png',
     '/images/case-rivet/rivet-logo-light.png',
     '/images/case-rivet/rivet-modal.png',
-    '/images/case-popeyes/rec-color.png',
-    '/images/case-popeyes/rec-delivery.png',
-    '/images/case-popeyes/rec-item.png',
-    '/images/case-popeyes/rec-pickup.png',
-    '/images/case-popeyes/rec-rewards.png',
-    '/images/case-popeyes/rec-signup.png',
-    '/images/case-popeyes-turkeys/:path*',
   ],
 };
 
@@ -112,10 +83,19 @@ export function normalizePathname(pathname) {
   return `/${parts.join('/')}`;
 }
 
+function isPopeyesHub(path) {
+  return path === '/popeyes' || path === '/popeyes/index.html';
+}
+
 export function isProtectedPath(pathname) {
   const path = normalizePathname(pathname);
   if (!path) return false;
   if (PROTECTED_IMAGE_SET.has(path)) return true;
+  if (path.startsWith('/images/popeyes/')) return true;
+  if (path.startsWith('/popeyes/')) {
+    if (isPopeyesHub(path)) return false;
+    return /^\/popeyes\/[a-z0-9-]+(?:\/.*)?$/.test(path);
+  }
   const match = path.match(/^\/case-([a-z0-9-]+)(?:\/(.*))?$/);
   if (!match) return false;
   return CASE_SLUGS.includes(match[1]);
@@ -357,7 +337,7 @@ export async function middleware(request) {
   const url = new URL(request.url);
   if (!isProtectedPath(url.pathname)) {
     const normalized = normalizePathname(url.pathname);
-    const mentionsGate = /case-|rivet-cover|\/images\/case-rivet\//i.test(url.pathname);
+    const mentionsGate = /case-|\/popeyes\/|\/images\/popeyes|rivet-cover|\/images\/case-rivet\//i.test(url.pathname);
     if (isTraversal(url.pathname) || (mentionsGate && !normalized)) return lockedAsset();
     return next();
   }

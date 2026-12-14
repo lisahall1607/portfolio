@@ -1,0 +1,44 @@
+{
+  "redirects": [
+    {
+      "source": "/case-popeyes",
+      "destination": "/popeyes/app-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/case-popeyes/",
+      "destination": "/popeyes/app-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/case-popeyes/:path*",
+      "destination": "/popeyes/app-audit/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/case-popeyes-turkeys",
+      "destination": "/popeyes/turkeys/",
+      "permanent": true
+    },
+    {
+      "source": "/case-popeyes-turkeys/",
+      "destination": "/popeyes/turkeys/",
+      "permanent": true
+    },
+    {
+      "source": "/case-popeyes-turkeys/:path*",
+      "destination": "/popeyes/turkeys/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/images/case-popeyes/:path*",
+      "destination": "/images/popeyes/app-audit/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/images/case-popeyes-turkeys/:path*",
+      "destination": "/images/popeyes/turkeys/:path*",
+      "permanent": true
+    }
+  ]
+}
