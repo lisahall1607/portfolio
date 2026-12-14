@@ -31,11 +31,18 @@ export const PROTECTED_IMAGES = Object.freeze([
   '/images/case-popeyes/rec-pickup.png',
   '/images/case-popeyes/rec-rewards.png',
   '/images/case-popeyes/rec-signup.png',
-  '/images/case-popeyes-turkeys/gobble.png',
-  '/images/case-popeyes-turkeys/hero.png',
-  '/images/case-popeyes-turkeys/mobile.png',
-  '/images/case-popeyes-turkeys/reviews.png',
-  '/images/case-popeyes-turkeys/thawing.png',
+  '/images/case-popeyes-turkeys/before.webp',
+  '/images/case-popeyes-turkeys/faq.webp',
+  '/images/case-popeyes-turkeys/footer.webp',
+  '/images/case-popeyes-turkeys/gobble.webp',
+  '/images/case-popeyes-turkeys/hero.webp',
+  '/images/case-popeyes-turkeys/map.webp',
+  '/images/case-popeyes-turkeys/phone-gobble.webp',
+  '/images/case-popeyes-turkeys/phone-reviews.webp',
+  '/images/case-popeyes-turkeys/phone-video.webp',
+  '/images/case-popeyes-turkeys/reviews.webp',
+  '/images/case-popeyes-turkeys/thawing.webp',
+  '/images/case-popeyes-turkeys/video.webp',
 ]);
 
 const PROTECTED_IMAGE_SET = new Set(PROTECTED_IMAGES);
@@ -77,11 +84,7 @@ export const config = {
     '/images/case-popeyes/rec-pickup.png',
     '/images/case-popeyes/rec-rewards.png',
     '/images/case-popeyes/rec-signup.png',
-    '/images/case-popeyes-turkeys/gobble.png',
-    '/images/case-popeyes-turkeys/hero.png',
-    '/images/case-popeyes-turkeys/mobile.png',
-    '/images/case-popeyes-turkeys/reviews.png',
-    '/images/case-popeyes-turkeys/thawing.png',
+    '/images/case-popeyes-turkeys/:path*',
   ],
 };
 

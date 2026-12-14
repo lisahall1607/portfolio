@@ -22,6 +22,14 @@
   display: block;
   will-change: transform;
 }
+.case-hero-banner.is-composed {
+  height: auto;
+  background: var(--paper);
+}
+.case-hero-banner.is-composed img {
+  height: auto;
+  object-fit: contain;
+}
 .case-back {
   display: inline-flex;
   align-items: center;
@@ -138,7 +146,11 @@
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-@media (max-width: 700px) { .figure-grid { grid-template-columns: 1fr; } }
+.figure-grid.three { grid-template-columns: repeat(3, 1fr); align-items: start; }
+@media (max-width: 800px) {
+  .figure-grid,
+  .figure-grid.three { grid-template-columns: 1fr; }
+}
 
 /* ---- Metrics row: real text, not a screenshot ---- */
 .metrics-row {
