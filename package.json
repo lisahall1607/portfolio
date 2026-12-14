@@ -1,0 +1,12 @@
+{
+  "name": "heloisa-romao-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test middleware.test.mjs",
+    "preview": "node preview-server.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "2.2.11"
+  }
+}

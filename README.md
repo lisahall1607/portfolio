@@ -34,14 +34,26 @@ images/
 
 ## Local preview
 
+The password gate runs in Vercel Routing Middleware, so a plain static
+server does not enforce it. From this directory:
+
 ```
-python3 -m http.server 8080
+npm install
+node preview-server.mjs
 ```
+
+Set `SITE_PASSWORD` in the environment before starting the server if you
+want a case study to open. Leave it unset to confirm those pages stay
+locked. Do not commit the password. `python3 -m http.server` will not
+ask for one.
 
 ## Deploying
 
-GitHub Pages — repo Settings → Pages, source: Deploy from branch `main`,
-folder `/ (root)`.
+Hosted on Vercel. Case study pages are gated by `middleware.js`. In the
+Vercel project, add an environment variable named `SITE_PASSWORD` for
+Production and Preview (and Development, if you use `vercel dev`), then
+redeploy. If that variable is missing, case studies stay locked. The
+homepage, About, Contact, and shared CSS, JS, and public images stay open.
 
 ## Notes
 
